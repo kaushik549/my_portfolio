@@ -1,0 +1,233 @@
+/* GLOBAL STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #050816;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* BACKGROUND CANVAS */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(5, 8, 22, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #aaa;
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+/* HERO SECTION WITH PHOTO ALIGNMENT */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    position: relative;
+    background: radial-gradient(circle at 80% 40%, rgba(74, 20, 140, 0.25), transparent 50%);
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.highlight {
+    color: #915EFF;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    color: #dfd9ff;
+}
+
+/* PHOTO CONTAINER & NEON GLOW */
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-glow-effect {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #915eff, #151030);
+    padding: 5px;
+    box-shadow: 0 0 30px rgba(145, 94, 255, 0.6);
+    animation: floatingAnimation 4s ease-in-out infinite;
+}
+
+.hero-profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #050816;
+}
+
+/* PHOTO ANIMATION */
+@keyframes floatingAnimation {
+    0% { transform: translateY(0px) rotate(0deg); box-shadow: 0 0 30px rgba(145, 94, 255, 0.6); }
+    50% { transform: translateY(-15px) rotate(1deg); box-shadow: 0 0 50px rgba(145, 94, 255, 0.9); }
+    100% { transform: translateY(0px) rotate(0deg); box-shadow: 0 0 30px rgba(145, 94, 255, 0.6); }
+}
+
+/* SCROLL MOUSE INDICATOR */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.mouse {
+    width: 26px;
+    height: 45px;
+    border: 3px solid #aaa;
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.wheel {
+    width: 4px;
+    height: 10px;
+    background-color: #aaa;
+    border-radius: 2px;
+    margin-top: 8px;
+    animation: scrollAnimation 1.5s infinite;
+}
+
+@keyframes scrollAnimation {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(15px); }
+}
+
+/* SECTIONS COMMON */
+.section { padding: 80px 10%; }
+.section-sub { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: #aaa; }
+.section-head { font-size: 3rem; font-weight: 900; margin-bottom: 30px; }
+.text-center { text-align: center; }
+
+/* OVERVIEW CARDS */
+.bio { color: #aaa; max-width: 800px; line-height: 1.7; font-size: 1.1rem; margin-bottom: 50px; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+.card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+}
+.card:hover { transform: translateY(-10px); border-color: #915EFF; }
+.card-icon { font-size: 2.5rem; color: #915EFF; margin-bottom: 20px; }
+
+/* TECH STACK */
+.tech-icons { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 20px; }
+.tech-item { font-size: 3.5rem; color: #aaa; transition: color 0.3s, transform 0.3s; cursor: pointer; }
+.tech-item:hover { color: #915EFF; transform: scale(1.2); }
+
+/* PROJECTS */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.project-card { background: #151030; border-radius: 20px; padding: 20px; }
+.project-img { height: 180px; border-radius: 15px; margin-bottom: 20px; }
+.bg-p1 { background: linear-gradient(45deg, #1d1a39, #4a148c); }
+.bg-p2 { background: linear-gradient(45deg, #0d47a1, #001f3f); }
+.bg-p3 { background: linear-gradient(45deg, #1b5e20, #003300); }
+.project-card p { color: #aaa; font-size: 0.95rem; line-height: 1.5; }
+
+/* CONTACT & 3D GLOBE LAYOUT */
+.contact-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    background: radial-gradient(circle at 20% 80%, rgba(74, 20, 140, 0.2), transparent 40%);
+}
+.contact-box { flex: 1; min-width: 300px; background: #100d25; padding: 40px; border-radius: 20px; }
+.form-group { margin-bottom: 20px; display: flex; flex-direction: column; }
+.form-group label { margin-bottom: 8px; font-size: 0.9rem; }
+.form-group input, .form-group textarea { background: #151030; border: none; outline: none; padding: 15px; border-radius: 10px; color: #fff; }
+.btn-submit { background: #915EFF; color: #fff; border: none; padding: 12px 35px; font-weight: bold; border-radius: 10px; cursor: pointer; box-shadow: 0 5px 15px rgba(145, 94, 255, 0.3); }
+
+.canvas3d-container {
+    flex: 1;
+    min-width: 300px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#globeCanvas { width: 100%; max-width: 400px; height: 400px; }
+
+/* RESPONSIVENESS */
+@media (max-width: 900px) {
+    .hero-section { flex-direction: column-reverse; justify-content: center; padding-top: 100px; text-align: center; }
+    .hero-content h1 { font-size: 2.8rem; }
+    .photo-glow-effect { width: 240px; height: 240px; }
+}

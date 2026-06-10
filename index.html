@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaushik | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- BACKGROUND CANVAS FOR FLOATING PARTICLES -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Kaushik <span>| Portfolio</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION WITH THE NEW BLUE NEON PROFILE PHOTO -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <h1>Hi, I'm <span class="highlight">Kaushik</span></h1>
+            <p>I develop 3D visuals, user interfaces and web applications</p>
+        </div>
+
+        <!-- PHOTO CONTAINER -->
+        <div class="hero-image-container">
+            <div class="photo-glow-effect">
+                <!-- Yahan aapki nayi blue neon ring wali photo ka exact name add kar diya hai -->
+                <img src="kaushik.jpg.png" alt="Kaushik" class="hero-profile-img">
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OVERVIEW SECTION -->
+    <section id="about" class="section overview-section">
+        <p class="section-sub">Introduction</p>
+        <h2 class="section-head">Overview.</h2>
+        <p class="bio">
+            I'm a skilled software developer with experience in TypeScript and JavaScript, and expertise in frameworks like React, Node.js, and Three.js. I'm a quick learner and collaborate closely with clients to create efficient, scalable, and user-friendly solutions.
+        </p>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <i class="fa-solid fa-code card-icon"></i>
+                <h3>Web Developer</h3>
+            </div>
+            <div class="card">
+                <i class="fa-mobile-screen-button card-icon"></i>
+                <h3>React Native Developer</h3>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-server card-icon"></i>
+                <h3>Backend Developer</h3>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-layer-group card-icon"></i>
+                <h3>Content Creator</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK SECTION -->
+    <section class="section tech-section">
+        <h2 class="section-head text-center">My Skills</h2>
+        <div class="tech-icons">
+            <div class="tech-item" title="HTML5"><i class="fa-brands fa-html5"></i></div>
+            <div class="tech-item" title="CSS3"><i class="fa-brands fa-css3-alt"></i></div>
+            <div class="tech-item" title="JavaScript"><i class="fa-brands fa-js"></i></div>
+            <div class="tech-item" title="React"><i class="fa-brands fa-react"></i></div>
+            <div class="tech-item" title="Node.js"><i class="fa-brands fa-node-js"></i></div>
+            <div class="tech-item" title="Git"><i class="fa-brands fa-git-alt"></i></div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section projects-section">
+        <p class="section-sub">My Work</p>
+        <h2 class="section-head">Projects.</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img bg-p1"></div>
+                <h3>Car Rent</h3>
+                <p>Web-based platform that allows users to search, book, and manage car rentals from various providers.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-img bg-p2"></div>
+                <h3>Job IT</h3>
+                <p>Web application that enables users to search for job openings, view estimated salary ranges, and locate jobs.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-img bg-p3"></div>
+                <h3>Trip Guide</h3>
+                <p>A comprehensive travel booking platform that allows users to book flights, hotels, and recommend spots.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION WITH 3D GLOBE -->
+    <section id="contact" class="section contact-section">
+        <div class="contact-box">
+            <p class="section-sub">Get in touch</p>
+            <h2 class="section-head">Contact.</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" placeholder="What's your name?" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" placeholder="What's your email?" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea rows="5" placeholder="What do you want to say?" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send</button>
+            </form>
+        </div>
+
+        <!-- 3D GLOBE CANVAS -->
+        <div class="canvas3d-container">
+            <canvas id="globeCanvas"></canvas>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
